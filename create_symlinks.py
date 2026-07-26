@@ -4,12 +4,18 @@
 
 import argparse
 import inspect
+import json
 import os
 import sys
 import traceback
 
-THIS_FILE = os.path.abspath(inspect.getsourcefile(lambda: None) or __file__)
-THIS_DIR = os.path.dirname(THIS_FILE)
+from pathlib import Path
+
+THIS_FILE = Path(inspect.getsourcefile(lambda: None) or __file__).absolute()
+THIS_DIR = THIS_FILE.parent
+
+EMOJI_LIST_FILENAME = "realityripple_emoji_list.json"
+EMOJI_LIST_PATH = THIS_DIR / EMOJI_LIST_FILENAME
 
 ###############################################################################
 # Core functions
@@ -18,6 +24,13 @@ THIS_DIR = os.path.dirname(THIS_FILE)
 
 def create_symlinks():
     print(f"Making symlinks under: {THIS_DIR}")
+
+    emoji_data = read_emoji_data()
+
+
+def read_emoji_data():
+    with open(EMOJI_LIST_PATH, "r", encoding="utf8") as reader:
+        return json.load(reader)
 
 
 ###############################################################################

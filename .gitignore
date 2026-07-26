@@ -1,3 +1,9 @@
+############ Ignores for this repo
+
+byGroup
+
+############ Generic ignores
+
 # python byte-compiled / optimized files
 __pycache__/
 *.py[co]

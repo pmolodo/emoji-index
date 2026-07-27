@@ -1,6 +1,8 @@
 ############ Ignores for this repo
 
 byGroup
+byGroupFlat
+byName
 
 ############ Generic ignores
 
